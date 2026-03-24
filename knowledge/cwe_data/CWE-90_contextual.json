@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "content": "Spring LDAP: LdapQueryBuilder methods auto-escape filter values SAFE. Manual String concatenation for filter VULNERABLE. Apache Directory API: FilterBuilder SAFE. Raw search filter strings VULNERABLE. UnboundID SDK: Filter.createEqualityFilter(attr,value) SAFE. String filter construction VULNERABLE.",
+      "severity": "medium",
+      "source": "OWASP"
+    }
+  ]
+}

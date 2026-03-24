@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "content": "File access sinks using user-controlled paths: new File(basePath_plus_userInput), FileInputStream(path), FileOutputStream(path), Files.readAllBytes(path), os.path.join(base,userInput), fs.readFile(userInput) in Node.js. Path construction using string concatenation with user input.",
+      "severity": "high",
+      "source": "MITRE-CWE"
+    },
+    {
+      "content": "Input sources: request.getParameter('filename'), request.getParameter('path'), req.params.filename, Flask request.args.get('file'), Django request.GET.get('path'). Typical context: file download endpoints, log viewers, image servers, configuration readers.",
+      "severity": "high",
+      "source": "OWASP"
+    }
+  ]
+}

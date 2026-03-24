@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "content": "Safe patterns Python: subprocess.run(['ping','-c','3',host]) with shell=False (default). Apply re.match(r'^[0-9.]+$',host) before use. Use shlex.quote(host) when shell is unavoidable. Prefer Python-native libraries (socket, ipaddress, pathlib) over OS command calls.",
+      "severity": "high",
+      "source": "OWASP"
+    },
+    {
+      "content": "Safe patterns Java: ProcessBuilder(['ping','-c','3',host]).start() with validated host allowlist. PHP: escapeshellarg() or escapeshellcmd() but prefer avoiding shell calls. Node.js: child_process.execFile(cmd,[args]) instead of exec(cmd_plus_args_string).",
+      "severity": "high",
+      "source": "OWASP"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "content": "Output sinks that render user data as HTML: response.getWriter().print/println(), JSP expression tags, Thymeleaf th:utext, React dangerouslySetInnerHTML, document.write(), innerHTML assignment, res.send() with template literals in Express.js.",
+      "severity": "high",
+      "source": "MITRE-CWE"
+    },
+    {
+      "content": "XSS input sources: URL query params, form POST data, HTTP headers (Referer/User-Agent), cookies, WebSocket messages, stored DB values (Stored XSS), URL hash client-side (DOM XSS). Three types: Reflected, Stored, DOM-based.",
+      "severity": "high",
+      "source": "OWASP"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 15s
+    # Uncomment below for GPU support (NVIDIA):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    entrypoint: ["sh", "-c", "OLLAMA_HOST=ollama:11434 ollama pull ${OLLAMA_MODEL:-llama3.1:8b} && echo 'Model ready!'"]
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: "no"
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3.1:8b}
+      - EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+      - FAISS_INDEX_PATH=/app/data/indices
+      - CHROMADB_PATH=/app/data/chromadb
+      - KNOWLEDGE_PATH=/app/knowledge
+      - ANONYMIZED_TELEMETRY=False
+    depends_on:
+      ollama:
+        condition: service_healthy
+      ollama-pull:
+        condition: service_completed_successfully
+    volumes:
+      - ./app:/app/app
+      - ./data:/app/data
+      - ./knowledge:/app/knowledge
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: >
+      uvicorn app.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "7860:7860"
+    environment:
+      - API_BASE=http://backend:8000
+    volumes:
+      - ./app:/app/app
+    command: python -m app.ui.gradio_app
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  data:
+  knowledge:
+  ollama_data:

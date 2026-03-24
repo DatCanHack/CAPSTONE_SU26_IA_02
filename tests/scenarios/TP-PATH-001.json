@@ -1,0 +1,9 @@
+{
+  "id": "TP-PATH-001",
+  "name": "Path Traversal — FileInputStream Without Canonicalization (Java)",
+  "cwe_id": "CWE-22",
+  "language": "java",
+  "expected_verdict": "TRUE_POSITIVE",
+  "description": "User-supplied filename directly appended to base path without normalization or containment check.",
+  "code": "import javax.servlet.http.*;\nimport java.io.*;\npublic class FileDownloadServlet extends HttpServlet {\n    private static final String UPLOAD_DIR = \"/var/www/uploads/\";\n\n    protected void doGet(HttpServletRequest request,\n                         HttpServletResponse response) throws Exception {\n        String filename = request.getParameter(\"file\");\n        FileInputStream fis = new FileInputStream(UPLOAD_DIR + filename);\n        byte[] buffer = new byte[4096];\n        int bytesRead;\n        OutputStream out = response.getOutputStream();\n        while ((bytesRead = fis.read(buffer)) != -1) {\n            out.write(buffer, 0, bytesRead);\n        }\n        fis.close();\n    }\n}"
+}

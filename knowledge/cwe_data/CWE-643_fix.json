@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "content": "Use parameterized XPath with XPathVariableResolver: Java XPathExpression with setXPathVariableResolver() to pass values as typed objects. Validate and sanitize: reject single quotes, parentheses, square brackets, XPath keywords (or, and, not, count). Use precompiled XPath expressions that never incorporate user input directly into the expression string.",
+      "severity": "high",
+      "source": "OWASP"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "content": "LDAP query execution sinks: DirContext.search(name, filter, constraints), InitialDirContext, NamingEnumeration, Spring LDAP LdapTemplate.search(), UnboundID LDAP SDK search requests. Filter string construction using user input concatenation without escaping.",
+      "severity": "high",
+      "source": "MITRE-CWE"
+    }
+  ]
+}

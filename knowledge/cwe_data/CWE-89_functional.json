@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "content": "Functions that construct SQL queries by concatenating user input: String.format(), StringBuilder.append() with SQL fragments, direct + concatenation. JDBC sinks: Statement.execute(), executeQuery(), PreparedStatement WITHOUT bind variables. Hibernate HQL string interpolation. MyBatis dollar-brace substitution. Django raw() with f-strings.",
+      "severity": "high",
+      "source": "MITRE-CWE"
+    },
+    {
+      "content": "HTTP input sources (taint sources): HttpServletRequest.getParameter(), getQueryString(), @RequestParam (Spring), request.args.get() (Flask), request.GET (Django), req.query/req.params/req.body (Express.js). These are the canonical source nodes in the CWE-89 taint flow.",
+      "severity": "high",
+      "source": "OWASP"
+    }
+  ]
+}

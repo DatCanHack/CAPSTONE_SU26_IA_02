@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "content": "Spring Framework: @RequestParam does NOT sanitize. JdbcTemplate with ? args SAFE. NamedParameterJdbcTemplate :param SAFE. Spring Data JPA derived queries SAFE. @Query with ?1 positional SAFE. @Query with string concat VULNERABLE. Django ORM .filter()/.get() SAFE. .raw() with f-strings VULNERABLE.",
+      "severity": "medium",
+      "source": "OWASP"
+    },
+    {
+      "content": "Hibernate/JPA: Criteria API SAFE. HQL with setParameter() SAFE. createNativeQuery() with concat VULNERABLE. MyBatis: #{param} prepared SAFE. ${param} substituted VULNERABLE. Node.js mysql2 driver: ? placeholders SAFE. Template literals in query string VULNERABLE. pg driver: $1 placeholders SAFE.",
+      "severity": "medium",
+      "source": "PortSwigger"
+    }
+  ]
+}

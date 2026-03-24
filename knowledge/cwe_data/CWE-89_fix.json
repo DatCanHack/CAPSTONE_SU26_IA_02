@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "content": "Safe patterns Java JDBC: PreparedStatement ps = conn.prepareStatement('SELECT * FROM users WHERE id=?'); ps.setInt(1, userId). Spring JdbcTemplate: jdbcTemplate.query('SELECT * FROM t WHERE id=?', new Object[]{id}, mapper). JPA NamedQuery with colon-param. Hibernate: session.createQuery('FROM User u WHERE u.id=:id').setParameter('id',id).",
+      "severity": "high",
+      "source": "OWASP"
+    },
+    {
+      "content": "Safe patterns Python: cursor.execute('SELECT * FROM users WHERE id=%s', (user_id,)). Django ORM: User.objects.filter(username=name). SQLAlchemy: session.query(User).filter_by(username=name). Node.js: db.query('SELECT * FROM t WHERE id=?',[id]). Sequelize: User.findOne({where:{id}}). Reject: raw template literals in SQL strings.",
+      "severity": "high",
+      "source": "OWASP"
+    }
+  ]
+}

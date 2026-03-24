@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "content": "XPath expression evaluation sinks: XPathExpression.evaluate(context), XPath.compile(expr).evaluate(), javax.xml.xpath.XPath, Python lxml.etree.XPath(expr), Saxon XPath processor. Expression string construction using user input concatenation.",
+      "severity": "high",
+      "source": "MITRE-CWE"
+    }
+  ]
+}

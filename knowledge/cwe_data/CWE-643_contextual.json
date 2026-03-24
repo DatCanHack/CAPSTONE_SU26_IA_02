@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "content": "Java javax.xml.xpath: XPath.evaluate() with compile and setXPathVariableResolver is SAFE. Direct string concat in compile() arg VULNERABLE. Python lxml: etree.XPath(expr)(tree, variables=dict) with variables dict SAFE. String formatting into expr VULNERABLE. Saxon: XPathSelector.setVariable() SAFE.",
+      "severity": "medium",
+      "source": "OWASP"
+    }
+  ]
+}

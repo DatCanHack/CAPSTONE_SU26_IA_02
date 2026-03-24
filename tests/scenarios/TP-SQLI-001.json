@@ -1,0 +1,9 @@
+{
+  "id": "TP-SQLI-001",
+  "name": "SQL Injection via String Concatenation (Java)",
+  "cwe_id": "CWE-89",
+  "language": "java",
+  "expected_verdict": "TRUE_POSITIVE",
+  "description": "HTTP parameter directly concatenated into SQL query string without parameterization.",
+  "code": "import javax.servlet.http.*;\nimport java.sql.*;\npublic class UserSearch extends HttpServlet {\n    protected void doGet(HttpServletRequest request,\n                         HttpServletResponse response) throws Exception {\n        String name = request.getParameter(\"name\");\n        Connection conn = DriverManager.getConnection(\"jdbc:mysql://db/app\",\"root\",\"\");\n        Statement stmt = conn.createStatement();\n        String query = \"SELECT * FROM users WHERE name='\" + name + \"'\";\n        ResultSet rs = stmt.executeQuery(query);\n        while (rs.next()) { response.getWriter().println(rs.getString(\"email\")); }\n    }\n}"
+}

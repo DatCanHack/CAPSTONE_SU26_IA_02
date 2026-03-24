@@ -1,0 +1,9 @@
+{
+  "id": "TP-LDAP-001",
+  "name": "LDAP Injection — Unsafe Filter Construction (Java)",
+  "cwe_id": "CWE-90",
+  "language": "java",
+  "expected_verdict": "TRUE_POSITIVE",
+  "description": "User input directly concatenated into LDAP filter string.",
+  "code": "import javax.naming.directory.*;\nimport javax.naming.InitialContext;\nimport javax.servlet.http.*;\npublic class LDAPLogin extends HttpServlet {\n    public void doGet(HttpServletRequest req, HttpServletResponse res) {\n        try {\n            String user = req.getParameter(\"user\");\n            DirContext ctx = new InitialDirContext();\n            // Vulnerable filter construction\n            String filter = \"(uid=\" + user + \")\";\n            NamingEnumeration<SearchResult> results = \n                ctx.search(\"ou=users,dc=example,dc=com\", filter, new SearchControls());\n            if (results.hasMore()) { \n                res.getWriter().write(\"User found: \" + results.next().getName());\n            }\n        } catch (Exception e) { }\n    }\n}"
+}

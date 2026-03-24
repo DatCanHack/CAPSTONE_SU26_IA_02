@@ -1,0 +1,9 @@
+{
+  "id": "TP-XSS-JS-001",
+  "name": "XSS — Express.js Template Literal (JavaScript)",
+  "cwe_id": "CWE-79",
+  "language": "javascript",
+  "expected_verdict": "TRUE_POSITIVE",
+  "description": "Query parameter embedded directly in HTML via template literal without escaping.",
+  "code": "const express = require('express');\nconst app = express();\n\napp.get('/search', (req, res) => {\n    const query = req.query.q;\n    res.send(`\n        <html>\n          <body>\n            <h1>Search: ${query}</h1>\n          </body>\n        </html>\n    `);\n});\n\napp.listen(3000);\n"
+}

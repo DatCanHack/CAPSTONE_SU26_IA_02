@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "content": "Python subprocess: shell=True plus string command VULNERABLE. shell=False plus list args SAFE. os.system() always VULNERABLE. Java ProcessBuilder: List constructor SAFER than String constructor. Runtime.exec(String) still VULNERABLE if input contains shell metacharacters. Node.js: exec(str) VULNERABLE. execFile(file,args[]) SAFER.",
+      "severity": "medium",
+      "source": "OWASP"
+    }
+  ]
+}

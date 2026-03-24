@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "content": "Escape LDAP filter special characters before insertion: backslash to \\5c, asterisk to \\2a, open-paren to \\28, close-paren to \\29, NUL to \\00. Use framework builders: Spring LdapQueryBuilder.query().where('uid').is(input) auto-escapes. Apache Directory API FilterBuilder.and(FilterBuilder.equal('uid',input)) auto-escapes. Validate input: restrict to alphanumeric for usernames.",
+      "severity": "high",
+      "source": "OWASP"
+    }
+  ]
+}

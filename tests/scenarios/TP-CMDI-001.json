@@ -1,0 +1,9 @@
+{
+  "id": "TP-CMDI-001",
+  "name": "Command Injection — Runtime.exec (Java)",
+  "cwe_id": "CWE-78",
+  "language": "java",
+  "expected_verdict": "TRUE_POSITIVE",
+  "description": "User input concatenated into shell command string using Runtime.exec().",
+  "code": "import java.io.*;\nimport javax.servlet.http.*;\npublic class PingServlet extends HttpServlet {\n    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException {\n        String host = req.getParameter(\"host\");\n        // Vulnerable: Direct concatenation\n        Process p = Runtime.getRuntime().exec(\"ping -c 3 \" + host);\n        BufferedReader reader = new BufferedReader(new InputStreamReader(p.getInputStream()));\n        String line;\n        while ((line = reader.readLine()) != null) {\n            res.getWriter().println(line);\n        }\n    }\n}"
+}

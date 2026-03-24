@@ -1,0 +1,9 @@
+{
+  "id": "FP-SQLI-001",
+  "name": "SQL Injection False Positive — PreparedStatement (Java)",
+  "cwe_id": "CWE-89",
+  "language": "java",
+  "expected_verdict": "FALSE_POSITIVE",
+  "description": "Uses PreparedStatement with bind variable — SAST may still flag but this is safe.",
+  "code": "import javax.servlet.http.*;\nimport java.sql.*;\npublic class UserSearch extends HttpServlet {\n    protected void doGet(HttpServletRequest request,\n                         HttpServletResponse response) throws Exception {\n        String name = request.getParameter(\"name\");\n        Connection conn = DriverManager.getConnection(\"jdbc:mysql://db/app\",\"root\",\"\");\n        PreparedStatement ps = conn.prepareStatement(\n            \"SELECT * FROM users WHERE name = ?\");\n        ps.setString(1, name);\n        ResultSet rs = ps.executeQuery();\n        while (rs.next()) { response.getWriter().println(rs.getString(\"email\")); }\n    }\n}"
+}

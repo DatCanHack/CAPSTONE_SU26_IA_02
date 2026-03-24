@@ -1,0 +1,9 @@
+{
+  "id": "FP-PATH-001",
+  "name": "Path Traversal False Positive — toRealPath + startsWith (Java)",
+  "cwe_id": "CWE-22",
+  "language": "java",
+  "expected_verdict": "FALSE_POSITIVE",
+  "description": "Uses Java NIO toRealPath() and startsWith() containment check — traversal is blocked.",
+  "code": "import javax.servlet.http.*;\nimport java.io.*;\nimport java.nio.file.*;\npublic class FileDownloadServlet extends HttpServlet {\n    private static final String BASE_DIR = \"/var/www/uploads/\";\n\n    protected void doGet(HttpServletRequest request,\n                         HttpServletResponse response) throws Exception {\n        String filename = request.getParameter(\"file\");\n        Path basePath = Paths.get(BASE_DIR).toRealPath();\n        Path filePath = basePath.resolve(filename).normalize().toRealPath();\n        if (!filePath.startsWith(basePath)) {\n            response.sendError(HttpServletResponse.SC_FORBIDDEN,\n                               \"Access Denied: path traversal detected\");\n            return;\n        }\n        response.getOutputStream().write(Files.readAllBytes(filePath));\n    }\n}"
+}

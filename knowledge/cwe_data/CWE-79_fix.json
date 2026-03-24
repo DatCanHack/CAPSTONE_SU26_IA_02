@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "content": "Context-sensitive output encoding: HTML body uses HTML entity encoding (ampersand, angle brackets). JS context uses JS escaping. URL param uses URL encoding. CSS uses CSS escaping. Java: OWASP ESAPI encoder, Apache Commons StringEscapeUtils. Spring: HtmlUtils.htmlEscape(). Thymeleaf th:text auto-escapes.",
+      "severity": "high",
+      "source": "OWASP"
+    },
+    {
+      "content": "React JSX curly brace auto-escapes text. Angular double-curly auto-sanitizes. Vue.js double-curly auto-escapes. Use Content Security Policy (CSP) header as defense-in-depth. Use DOMPurify for sanitizing HTML rich text. HttpOnly cookies protect session tokens from XSS theft.",
+      "severity": "high",
+      "source": "OWASP"
+    }
+  ]
+}

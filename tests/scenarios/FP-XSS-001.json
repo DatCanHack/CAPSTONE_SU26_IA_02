@@ -1,0 +1,9 @@
+{
+  "id": "FP-XSS-001",
+  "name": "XSS False Positive — ESAPI HTML Encoding (Java)",
+  "cwe_id": "CWE-79",
+  "language": "java",
+  "expected_verdict": "FALSE_POSITIVE",
+  "description": "Uses ESAPI encodeForHTML — input is safely encoded before output.",
+  "code": "import javax.servlet.http.*;\nimport java.io.*;\nimport org.owasp.esapi.ESAPI;\npublic class SearchServlet extends HttpServlet {\n    protected void doGet(HttpServletRequest request,\n                         HttpServletResponse response) throws Exception {\n        String raw = request.getParameter(\"q\");\n        String safe = ESAPI.encoder().encodeForHTML(raw);\n        response.setContentType(\"text/html\");\n        PrintWriter out = response.getWriter();\n        out.println(\"<html><body>\");\n        out.println(\"<h2>Search results for: \" + safe + \"</h2>\");\n        out.println(\"</body></html>\");\n    }\n}"
+}

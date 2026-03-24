@@ -1,0 +1,92 @@
+[
+  {
+    "id": "TP-SQLI-001",
+    "name": "SQL Injection via String Concatenation (Java)",
+    "cwe_id": "CWE-89",
+    "language": "java",
+    "expected_verdict": "TRUE_POSITIVE",
+    "description": "HTTP parameter directly concatenated into SQL query string without parameterization.",
+    "code": "import javax.servlet.http.*;\nimport java.sql.*;\npublic class UserSearch extends HttpServlet {\n    protected void doGet(HttpServletRequest request,\n                         HttpServletResponse response) throws Exception {\n        String name = request.getParameter(\"name\");\n        Connection conn = DriverManager.getConnection(\"jdbc:mysql://db/app\",\"root\",\"\");\n        Statement stmt = conn.createStatement();\n        String query = \"SELECT * FROM users WHERE name='\" + name + \"'\";\n        ResultSet rs = stmt.executeQuery(query);\n        while (rs.next()) { response.getWriter().println(rs.getString(\"email\")); }\n    }\n}"
+  },
+  {
+    "id": "FP-SQLI-001",
+    "name": "SQL Injection False Positive — PreparedStatement (Java)",
+    "cwe_id": "CWE-89",
+    "language": "java",
+    "expected_verdict": "FALSE_POSITIVE",
+    "description": "Uses PreparedStatement with bind variable — SAST may still flag but this is safe.",
+    "code": "import javax.servlet.http.*;\nimport java.sql.*;\npublic class UserSearch extends HttpServlet {\n    protected void doGet(HttpServletRequest request,\n                         HttpServletResponse response) throws Exception {\n        String name = request.getParameter(\"name\");\n        Connection conn = DriverManager.getConnection(\"jdbc:mysql://db/app\",\"root\",\"\");\n        PreparedStatement ps = conn.prepareStatement(\n            \"SELECT * FROM users WHERE name = ?\");\n        ps.setString(1, name);\n        ResultSet rs = ps.executeQuery();\n        while (rs.next()) { response.getWriter().println(rs.getString(\"email\")); }\n    }\n}"
+  },
+  {
+    "id": "TP-XSS-001",
+    "name": "Reflected XSS — Direct Echo (Java)",
+    "cwe_id": "CWE-79",
+    "language": "java",
+    "expected_verdict": "TRUE_POSITIVE",
+    "description": "HTTP parameter directly written into HTML response without output encoding.",
+    "code": "import javax.servlet.http.*;\nimport java.io.*;\npublic class SearchServlet extends HttpServlet {\n    protected void doGet(HttpServletRequest request,\n                         HttpServletResponse response) throws Exception {\n        String searchTerm = request.getParameter(\"q\");\n        response.setContentType(\"text/html\");\n        PrintWriter out = response.getWriter();\n        out.println(\"<html><body>\");\n        out.println(\"<h2>Search results for: \" + searchTerm + \"</h2>\");\n        out.println(\"</body></html>\");\n    }\n}"
+  },
+  {
+    "id": "FP-XSS-001",
+    "name": "XSS False Positive — ESAPI HTML Encoding (Java)",
+    "cwe_id": "CWE-79",
+    "language": "java",
+    "expected_verdict": "FALSE_POSITIVE",
+    "description": "Uses ESAPI encodeForHTML — input is safely encoded before output.",
+    "code": "import javax.servlet.http.*;\nimport java.io.*;\nimport org.owasp.esapi.ESAPI;\npublic class SearchServlet extends HttpServlet {\n    protected void doGet(HttpServletRequest request,\n                         HttpServletResponse response) throws Exception {\n        String raw = request.getParameter(\"q\");\n        String safe = ESAPI.encoder().encodeForHTML(raw);\n        response.setContentType(\"text/html\");\n        PrintWriter out = response.getWriter();\n        out.println(\"<html><body>\");\n        out.println(\"<h2>Search results for: \" + safe + \"</h2>\");\n        out.println(\"</body></html>\");\n    }\n}"
+  },
+  {
+    "id": "TP-CMDI-001",
+    "name": "Command Injection — subprocess shell=True (Python)",
+    "cwe_id": "CWE-78",
+    "language": "python",
+    "expected_verdict": "TRUE_POSITIVE",
+    "description": "User input concatenated into shell command string with shell=True.",
+    "code": "import subprocess\nfrom flask import Flask, request\napp = Flask(__name__)\n\n@app.route('/ping')\ndef ping():\n    host = request.args.get('host', '127.0.0.1')\n    output = subprocess.check_output(\n        f\"ping -c 3 {host}\", shell=True, text=True)\n    return f\"<pre>{output}</pre>\"\n\nif __name__ == '__main__':\n    app.run(debug=True)\n"
+  },
+  {
+    "id": "FP-CMDI-001",
+    "name": "Command Injection False Positive — List Args + Regex (Python)",
+    "cwe_id": "CWE-78",
+    "language": "python",
+    "expected_verdict": "FALSE_POSITIVE",
+    "description": "Uses list args (shell=False default) and strict IP allowlist regex.",
+    "code": "import subprocess, re\nfrom flask import Flask, request\napp = Flask(__name__)\n\nIP_PATTERN = re.compile(r'^(\\d{1,3}\\.){3}\\d{1,3}$')\n\n@app.route('/ping')\ndef ping():\n    host = request.args.get('host', '127.0.0.1')\n    if not IP_PATTERN.match(host):\n        return \"Invalid host\", 400\n    output = subprocess.check_output(\n        [\"ping\", \"-c\", \"3\", host], text=True)\n    return f\"<pre>{output}</pre>\"\n\nif __name__ == '__main__':\n    app.run(debug=True)\n"
+  },
+  {
+    "id": "TP-XSS-JS-001",
+    "name": "XSS — Express.js Template Literal (JavaScript)",
+    "cwe_id": "CWE-79",
+    "language": "javascript",
+    "expected_verdict": "TRUE_POSITIVE",
+    "description": "Query parameter embedded directly in HTML via template literal without escaping.",
+    "code": "const express = require('express');\nconst app = express();\n\napp.get('/search', (req, res) => {\n    const query = req.query.q;\n    res.send(`\n        <html>\n          <body>\n            <h1>Search: ${query}</h1>\n          </body>\n        </html>\n    `);\n});\n\napp.listen(3000);\n"
+  },
+  {
+    "id": "TP-PATH-001",
+    "name": "Path Traversal — FileInputStream Without Canonicalization (Java)",
+    "cwe_id": "CWE-22",
+    "language": "java",
+    "expected_verdict": "TRUE_POSITIVE",
+    "description": "User-supplied filename directly appended to base path without normalization or containment check.",
+    "code": "import javax.servlet.http.*;\nimport java.io.*;\npublic class FileDownloadServlet extends HttpServlet {\n    private static final String UPLOAD_DIR = \"/var/www/uploads/\";\n\n    protected void doGet(HttpServletRequest request,\n                         HttpServletResponse response) throws Exception {\n        String filename = request.getParameter(\"file\");\n        FileInputStream fis = new FileInputStream(UPLOAD_DIR + filename);\n        byte[] buffer = new byte[4096];\n        int bytesRead;\n        OutputStream out = response.getOutputStream();\n        while ((bytesRead = fis.read(buffer)) != -1) {\n            out.write(buffer, 0, bytesRead);\n        }\n        fis.close();\n    }\n}"
+  },
+  {
+    "id": "FP-PATH-001",
+    "name": "Path Traversal False Positive — toRealPath + startsWith (Java)",
+    "cwe_id": "CWE-22",
+    "language": "java",
+    "expected_verdict": "FALSE_POSITIVE",
+    "description": "Uses Java NIO toRealPath() and startsWith() containment check — traversal is blocked.",
+    "code": "import javax.servlet.http.*;\nimport java.io.*;\nimport java.nio.file.*;\npublic class FileDownloadServlet extends HttpServlet {\n    private static final String BASE_DIR = \"/var/www/uploads/\";\n\n    protected void doGet(HttpServletRequest request,\n                         HttpServletResponse response) throws Exception {\n        String filename = request.getParameter(\"file\");\n        Path basePath = Paths.get(BASE_DIR).toRealPath();\n        Path filePath = basePath.resolve(filename).normalize().toRealPath();\n        if (!filePath.startsWith(basePath)) {\n            response.sendError(HttpServletResponse.SC_FORBIDDEN,\n                               \"Access Denied: path traversal detected\");\n            return;\n        }\n        response.getOutputStream().write(Files.readAllBytes(filePath));\n    }\n}"
+  },
+  {
+    "id": "TP-SQLI-PY-001",
+    "name": "SQL Injection — Django raw() with f-string (Python)",
+    "cwe_id": "CWE-89",
+    "language": "python",
+    "expected_verdict": "TRUE_POSITIVE",
+    "description": "Django raw() query with f-string interpolation bypasses ORM parameterization.",
+    "code": "from django.http import JsonResponse\nfrom myapp.models import User\n\ndef search_user(request):\n    name = request.GET.get('name', '')\n    # DANGEROUS: f-string bypasses parameterization\n    users = User.objects.raw(\n        f\"SELECT * FROM myapp_user WHERE username = '{name}'\"\n    )\n    results = [{'id': u.id, 'username': u.username} for u in users]\n    return JsonResponse({'users': results})\n"
+  }
+]

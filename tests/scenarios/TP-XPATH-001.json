@@ -1,0 +1,9 @@
+{
+  "id": "TP-XPATH-001",
+  "name": "XPath Injection — Unsafe Expression (Java)",
+  "cwe_id": "CWE-643",
+  "language": "java",
+  "expected_verdict": "TRUE_POSITIVE",
+  "description": "User input directly concatenated into XPath expression.",
+  "code": "import javax.xml.xpath.*;\nimport org.xml.sax.InputSource;\nimport javax.servlet.http.*;\nimport java.io.StringReader;\npublic class XPathSearch extends HttpServlet {\n    public void doGet(HttpServletRequest req, HttpServletResponse res) throws Exception {\n        String name = req.getParameter(\"name\");\n        XPath xpath = XPathFactory.newInstance().newXPath();\n        String xml = \"<users><user><name>admin</name><pass>secret</pass></user></users>\";\n        // Vulnerable XPath\n        String expr = \"/users/user[name='\" + name + \"']/pass\";\n        String pass = xpath.evaluate(expr, new InputSource(new StringReader(xml)));\n        res.getWriter().write(\"Password: \" + pass);\n    }\n}"
+}

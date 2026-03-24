@@ -1,0 +1,9 @@
+{
+  "id": "FP-CMDI-001",
+  "name": "Command Injection Safe — ProcessBuilder (Java)",
+  "cwe_id": "CWE-78",
+  "language": "java",
+  "expected_verdict": "FALSE_POSITIVE",
+  "description": "User input passed as separate argument to ProcessBuilder (no shell interpretation).",
+  "code": "import java.io.*;\nimport javax.servlet.http.*;\nimport java.util.*;\npublic class PingSafeServlet extends HttpServlet {\n    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException {\n        String host = req.getParameter(\"host\");\n        // Safe: ProcessBuilder treats arguments literally\n        ProcessBuilder pb = new ProcessBuilder(\"ping\", \"-c\", \"3\", host);\n        Process p = pb.start();\n        BufferedReader reader = new BufferedReader(new InputStreamReader(p.getInputStream()));\n        String line;\n        while ((line = reader.readLine()) != null) {\n            res.getWriter().println(line);\n        }\n    }\n}"
+}
